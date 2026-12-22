@@ -68,7 +68,8 @@ for i = 1:maxIter
     Li  = (Li + Li')/2;
 
     % Metrics
-    J(i)     = x0'*Li*x0;
+    %J(i)     = x0'*Li*x0;
+    J(i)     = trace(Li);
     Res(i)   = norm(A'*Li + Li*A + R0 - Li*S*Li, 'fro');
     Delta(i) = norm(Li - L, 'fro') / norm(Li, 'fro');
     fprintf(' %2d  |   %14.8f   |   %10.4e   |   %10.4e\n', i, J(i), Res(i), Delta(i));
